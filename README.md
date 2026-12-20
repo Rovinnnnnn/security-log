@@ -7,3 +7,10 @@
 - Learned: hiding a URL is not security. The server must check who the user is. This is vertical privilege escalation (normal user reaching admin functions).
 - Commands learned: cd, ls, pwd, git add/commit/push
 - Next: Lab 2, unprotected admin functionality with unpredictable URL
+
+
+## 2026-12-20 (Day 2)
+- Lab: Unprotected admin functionality with unpredictable URL
+- Learned: the admin URL was leaked in the page source, so a random URL is not protection
+- Type: vertical privilege escalation
+- Real-world use: search page source and JavaScript files for hidden endpoints
