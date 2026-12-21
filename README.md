@@ -21,3 +21,9 @@
 - Learned: the Admin cookie was trusted by the server and editable by the client (Admin=false to Admin=true). Changing cookies/headers/params is always possible on the client, so the server must check role from its own session, never from client-supplied data.
 - Type: vertical privilege escalation (parameter-based control)
 - Tool: Burp Repeater, edited cookie directly, changed path to /admin then /admin/delete?username=carlos
+
+## 2026-12-21 (Day 3, continued)
+- Lab: User role can be modified in user profile
+- Learned: the account update response included a hidden "roleid" field (0 = user). Sent POST with roleid=2 in Burp Repeater to become admin. This is mass assignment, the server blindly accepted a field it should never let the client set.
+- Type: vertical privilege escalation
+- Spring Boot note: this is why you use a DTO to control which fields can be set from a request, never bind a request body straight to the User entity
