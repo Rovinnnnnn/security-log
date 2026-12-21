@@ -14,3 +14,10 @@
 - Learned: the admin URL was leaked in the page source, so a random URL is not protection
 - Type: vertical privilege escalation
 - Real-world use: search page source and JavaScript files for hidden endpoints
+
+
+## 2026-12-21 (Day 3)
+- Lab: User role controlled by request parameter
+- Learned: the Admin cookie was trusted by the server and editable by the client (Admin=false to Admin=true). Changing cookies/headers/params is always possible on the client, so the server must check role from its own session, never from client-supplied data.
+- Type: vertical privilege escalation (parameter-based control)
+- Tool: Burp Repeater, edited cookie directly, changed path to /admin then /admin/delete?username=carlos
