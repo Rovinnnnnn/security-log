@@ -35,3 +35,10 @@
 - Lab: URL-based access control can be circumvented — front-end blocked /admin, but back-end trusted X-Original-URL header to bypass it
 - Takeaway: client-controlled values (cookies, hidden fields, headers) must never be trusted for access decisions. Server must check role/identity from its own session every time.
 - 3 labs done, 3-day streak
+
+
+## 2026-12-22 (Day 4, continued)
+- Lab: User ID controlled by request parameter
+- Learned: the server used the `id` parameter from the URL to decide whose account data to return, without checking it matched the logged-in user. Changed id=wiener to id=carlos in Repeater and read his API key directly.
+- Type: horizontal access control (IDOR)
+- Takeaway: vertical = going UP to a more powerful role (user to admin). Horizontal = staying at the SAME level but reaching another user's data. Both happen when the server trusts client input instead of checking identity/role itself.
