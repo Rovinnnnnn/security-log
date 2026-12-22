@@ -27,3 +27,11 @@
 - Learned: the account update response included a hidden "roleid" field (0 = user). Sent POST with roleid=2 in Burp Repeater to become admin. This is mass assignment, the server blindly accepted a field it should never let the client set.
 - Type: vertical privilege escalation
 - Spring Boot note: this is why you use a DTO to control which fields can be set from a request, never bind a request body straight to the User entity
+
+
+## 2026-12-22 (Day 4)
+- Lab: User role controlled by request parameter — Admin cookie trusted by server, changed false to true in Repeater
+- Lab: User role can be modified in user profile — hidden roleid field in response, sent roleid=2 via POST (mass assignment)
+- Lab: URL-based access control can be circumvented — front-end blocked /admin, but back-end trusted X-Original-URL header to bypass it
+- Takeaway: client-controlled values (cookies, hidden fields, headers) must never be trusted for access decisions. Server must check role/identity from its own session every time.
+- 3 labs done, 3-day streak
