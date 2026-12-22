@@ -42,3 +42,10 @@
 - Learned: the server used the `id` parameter from the URL to decide whose account data to return, without checking it matched the logged-in user. Changed id=wiener to id=carlos in Repeater and read his API key directly.
 - Type: horizontal access control (IDOR)
 - Takeaway: vertical = going UP to a more powerful role (user to admin). Horizontal = staying at the SAME level but reaching another user's data. Both happen when the server trusts client input instead of checking identity/role itself.
+
+
+## 2026-12-22 (Day 4, continued)
+- Lab: User ID controlled by request parameter, with unpredictable user IDs
+- Learned: the id parameter was a UUID, not guessable directly, but Carlos's ID was leaked through a blog comment (clicking his name/avatar revealed his real id in the link). Used that id in /my-account?id=... to read his API key.
+- Type: horizontal access control (IDOR)
+- Takeaway: "random" IDs aren't real protection if the ID gets exposed anywhere else on the site, comments, avatars, author links, API responses. Always check where else a user's identifier might leak.
